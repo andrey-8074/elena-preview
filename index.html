@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Елена Каюмова — персональный стилист</title>
+<meta name="description" content="Елена Каюмова — персональный стилист. Помогаю собирать элегантные и повседневные образы, развивать насмотренность и вкус. Разбор гардероба, стилизация, осознанный шопинг.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F6F2EA;
+    --cream-deep: #EFE9DD;
+    --ink: #1D1A16;
+    --ink-soft: #4A443C;
+    --taupe: #8B8073;
+    --bronze: #A57C52;
+    --line: rgba(29, 26, 22, .14);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Manrope', 'Segoe UI', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px); }
+
+  /* ---------- шапка ---------- */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    background: color-mix(in srgb, var(--cream) 88%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .4s;
+  }
+  header.scrolled { border-bottom-color: var(--line); }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px clamp(20px, 5vw, 64px);
+  }
+  .logo {
+    font-family: var(--serif); font-size: 22px; font-weight: 600;
+    letter-spacing: .04em; text-decoration: none; color: var(--ink);
+  }
+  .logo em { font-style: italic; font-weight: 400; color: var(--bronze); }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a {
+    text-decoration: none; color: var(--ink-soft);
+    font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-weight: 500;
+    transition: color .3s;
+  }
+  .nav-links a:hover { color: var(--bronze); }
+  .nav-cta {
+    border: 1px solid var(--ink); border-radius: 100px;
+    padding: 9px 22px !important; color: var(--ink) !important;
+    transition: all .3s !important;
+  }
+  .nav-cta:hover { background: var(--ink); color: var(--cream) !important; }
+  @media (max-width: 720px) { .nav-links a:not(.nav-cta) { display: none; } }
+
+  /* ---------- хиро ---------- */
+  .hero {
+    min-height: 100svh;
+    display: grid; grid-template-columns: 1.15fr .85fr;
+    align-items: center; gap: clamp(24px, 5vw, 80px);
+    padding-top: 110px; padding-bottom: 60px;
+  }
+  .hero-overline {
+    display: flex; align-items: center; gap: 14px;
+    font-size: 13px; letter-spacing: .28em; text-transform: uppercase;
+    color: var(--bronze); font-weight: 500; margin-bottom: 28px;
+  }
+  .hero-overline::before { content: ''; width: 48px; height: 1px; background: var(--bronze); }
+  h1 {
+    font-family: var(--serif); font-weight: 500;
+    font-size: clamp(52px, 8.5vw, 108px);
+    line-height: .98; letter-spacing: -.01em;
+    margin-bottom: 32px;
+  }
+  h1 .line { display: block; }
+  h1 em { font-style: italic; font-weight: 400; color: var(--bronze); }
+  .hero-sub {
+    font-size: clamp(16px, 1.6vw, 19px); color: var(--ink-soft);
+    max-width: 46ch; line-height: 1.7; margin-bottom: 44px;
+  }
+  .btn-row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    text-decoration: none; border-radius: 100px;
+    padding: 16px 34px; font-size: 14px; font-weight: 600;
+    letter-spacing: .06em; transition: all .35s;
+  }
+  .btn-dark { background: var(--ink); color: var(--cream); border: 1px solid var(--ink); }
+  .btn-dark:hover { background: var(--bronze); border-color: var(--bronze); transform: translateY(-2px); }
+  .btn-ghost { border: 1px solid var(--line); color: var(--ink); }
+  .btn-ghost:hover { border-color: var(--ink); transform: translateY(-2px); }
+  .btn svg { width: 17px; height: 17px; flex: none; }
+
+  /* портрет-арка (заглушка под фото) */
+  .hero-visual { position: relative; justify-self: center; }
+  .arch {
+    width: clamp(260px, 30vw, 400px); aspect-ratio: 3 / 4.1;
+    border-radius: 999px 999px 12px 12px;
+    background:
+      radial-gradient(120% 90% at 70% 15%, #E8DECC 0%, transparent 55%),
+      radial-gradient(120% 100% at 20% 90%, #C9B296 0%, transparent 60%),
+      linear-gradient(165deg, #DDD2BF 0%, #B49B7C 60%, #93765A 100%);
+    position: relative; overflow: hidden;
+    box-shadow: 0 40px 80px -30px rgba(29, 26, 22, .35);
+  }
+  .arch img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .arch-ring {
+    position: absolute; inset: -22px;
+    border: 1px solid var(--line);
+    border-radius: 999px 999px 20px 20px;
+    pointer-events: none;
+  }
+  .hero-badge {
+    position: absolute; bottom: 34px; left: -46px;
+    background: var(--cream); border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px 22px; box-shadow: 0 16px 40px -18px rgba(29,26,22,.3);
+  }
+  .hero-badge b { font-family: var(--serif); font-size: 30px; font-weight: 600; display: block; line-height: 1.1; }
+  .hero-badge span { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--taupe); }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 130px; text-align: left; }
+    .hero-visual { justify-self: start; margin-left: 10px; }
+    .hero-badge { left: auto; right: -10px; }
+  }
+
+  /* ---------- бегущая строка ---------- */
+  .ticker {
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    overflow: hidden; padding: 20px 0; background: var(--cream-deep);
+  }
+  .ticker-track {
+    display: flex; gap: 0; width: max-content;
+    animation: ticker 38s linear infinite;
+  }
+  .ticker span {
+    font-family: var(--serif); font-style: italic; font-size: 24px;
+    color: var(--ink-soft); white-space: nowrap; padding: 0 28px;
+    display: flex; align-items: center; gap: 56px;
+  }
+  .ticker span::after { content: '✦'; font-size: 13px; color: var(--bronze); font-style: normal; }
+  @keyframes ticker { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-track { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ---------- секции ---------- */
+  section { padding: clamp(80px, 11vw, 140px) 0; }
+  .section-label {
+    display: flex; align-items: center; gap: 14px;
+    font-size: 12px; letter-spacing: .28em; text-transform: uppercase;
+    color: var(--bronze); font-weight: 600; margin-bottom: 24px;
+  }
+  .section-label::before { content: ''; width: 40px; height: 1px; background: var(--bronze); }
+  h2 {
+    font-family: var(--serif); font-weight: 500;
+    font-size: clamp(34px, 4.6vw, 58px); line-height: 1.08; letter-spacing: -.01em;
+  }
+  h2 em { font-style: italic; font-weight: 400; color: var(--bronze); }
+
+  /* обо мне */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: clamp(32px, 6vw, 96px); align-items: start; margin-top: 8px;
+  }
+  .about-text p { color: var(--ink-soft); margin-bottom: 20px; max-width: 54ch; }
+  .about-text p b { color: var(--ink); font-weight: 600; }
+  .about-facts { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .fact {
+    display: flex; align-items: baseline; gap: 24px;
+    padding: 26px 0; border-bottom: 1px solid var(--line);
+  }
+  .fact b {
+    font-family: var(--serif); font-size: clamp(40px, 4vw, 54px);
+    font-weight: 600; line-height: 1; min-width: 96px;
+  }
+  .fact span { color: var(--ink-soft); font-size: 15px; }
+  @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
+
+  /* услуги */
+  .services { background: var(--cream-deep); }
+  .services-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(40px, 6vw, 72px); }
+  .services-head p { color: var(--ink-soft); max-width: 40ch; }
+  .service-list { border-top: 1px solid var(--line); }
+  .service {
+    display: grid; grid-template-columns: 90px 1fr 1.2fr;
+    gap: clamp(16px, 4vw, 56px); align-items: baseline;
+    padding: clamp(28px, 4vw, 44px) 0;
+    border-bottom: 1px solid var(--line);
+    transition: background .3s;
+  }
+  .service:hover { background: rgba(165, 124, 82, .05); }
+  .service-num {
+    font-family: var(--serif); font-style: italic;
+    font-size: 20px; color: var(--bronze);
+  }
+  .service h3 {
+    font-family: var(--serif); font-weight: 500;
+    font-size: clamp(24px, 2.8vw, 34px); line-height: 1.15;
+  }
+  .service p { color: var(--ink-soft); font-size: 15.5px; }
+  @media (max-width: 720px) {
+    .service { grid-template-columns: 1fr; gap: 8px; }
+    .service-num { font-size: 16px; }
+  }
+
+  /* цитата */
+  .quote-section { text-align: center; }
+  .quote-mark {
+    font-family: var(--serif); font-size: 80px; line-height: .5;
+    color: var(--bronze); display: block; margin-bottom: 28px;
+  }
+  blockquote {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(30px, 4.4vw, 54px); line-height: 1.22;
+    max-width: 21ch; margin: 0 auto 28px;
+  }
+  blockquote em { font-style: italic; color: var(--bronze); }
+  .quote-author { font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--taupe); font-weight: 500; }
+
+  /* канал */
+  .channel-band {
+    display: grid; grid-template-columns: 1fr auto;
+    gap: clamp(24px, 5vw, 64px); align-items: center;
+    border: 1px solid var(--line); border-radius: 24px;
+    padding: clamp(32px, 5vw, 56px);
+    background: linear-gradient(120deg, transparent 40%, rgba(165, 124, 82, .08));
+  }
+  .channel-band h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(26px, 3vw, 38px); margin-bottom: 12px; }
+  .channel-band p { color: var(--ink-soft); max-width: 52ch; }
+  @media (max-width: 720px) { .channel-band { grid-template-columns: 1fr; } }
+
+  /* контакты */
+  .contact { background: var(--ink); color: var(--cream); }
+  .contact .section-label { color: #C9A87E; }
+  .contact .section-label::before { background: #C9A87E; }
+  .contact h2 { color: var(--cream); }
+  .contact h2 em { color: #C9A87E; }
+  .contact-inner { text-align: center; max-width: 720px; margin: 0 auto; }
+  .contact-inner .section-label { justify-content: center; }
+  .contact-inner .section-label::before { display: none; }
+  .contact p.lead { color: rgba(246, 242, 234, .72); margin: 24px auto 44px; max-width: 46ch; }
+  .contact .btn-light { background: var(--cream); color: var(--ink); border: 1px solid var(--cream); }
+  .contact .btn-light:hover { background: #C9A87E; border-color: #C9A87E; color: var(--ink); transform: translateY(-2px); }
+  .contact .btn-outline { border: 1px solid rgba(246, 242, 234, .35); color: var(--cream); }
+  .contact .btn-outline:hover { border-color: var(--cream); transform: translateY(-2px); }
+  .contact .btn-row { justify-content: center; }
+  .contact-handle { margin-top: 36px; font-family: var(--serif); font-style: italic; font-size: 19px; color: rgba(246, 242, 234, .55); }
+
+  footer {
+    background: var(--ink); color: rgba(246, 242, 234, .45);
+    padding: 28px 0; font-size: 13px;
+    border-top: 1px solid rgba(246, 242, 234, .12);
+  }
+  .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a { color: rgba(246, 242, 234, .65); text-decoration: none; }
+  footer a:hover { color: #C9A87E; }
+
+  /* появление при скролле */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <nav class="nav">
+    <a class="logo" href="#">Елена <em>Каюмова</em></a>
+    <div class="nav-links">
+      <a href="#about">Обо мне</a>
+      <a href="#services">Чем помогаю</a>
+      <a href="#channel">Канал</a>
+      <a class="nav-cta" href="https://t.me/Kayumova_Elena" target="_blank" rel="noopener">Написать</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div>
+      <p class="hero-overline">Персональный стилист</p>
+      <h1>
+        <span class="line">Стиль, в котором</span>
+        <span class="line"><em>удобно жить</em></span>
+      </h1>
+      <p class="hero-sub">Помогаю женщинам собирать элегантные повседневные образы и выглядеть уместно каждый день — от поездки за город до театра.</p>
+      <div class="btn-row">
+        <a class="btn btn-dark" href="https://t.me/Kayumova_Elena" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.4c.3-1.2-.9-2.2-2-1.7L2.7 9.9c-1.2.5-1.1 2.2.1 2.6l4.7 1.5 1.8 5.6c.4 1.1 1.8 1.4 2.6.5l2.6-2.7 4.8 3.5c1 .7 2.3.2 2.6-1l4-15.5zm-3.2 2.3L9.6 14.3l-.3 3-1.4-4.4L18.7 6.7z"/></svg>
+          Написать в Telegram
+        </a>
+        <a class="btn btn-ghost" href="https://t.me/elena_kayumova" target="_blank" rel="noopener">Читать канал</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="arch">
+        <img src="img/elena.jpg" alt="Елена Каюмова — персональный стилист">
+      </div>
+      <div class="arch-ring"></div>
+      <div class="hero-badge"><b>6 лет</b><span>с гардеробами клиентов</span></div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>элегантность</span><span>насмотренность</span><span>вкус</span><span>уместность</span><span>детали</span><span>актуальность</span>
+      <span>элегантность</span><span>насмотренность</span><span>вкус</span><span>уместность</span><span>детали</span><span>актуальность</span>
+    </div>
+  </div>
+
+  <section id="about" class="wrap">
+    <p class="section-label reveal">Обо мне</p>
+    <h2 class="reveal">Стилист, который знает<br>вашу <em>реальную жизнь</em></h2>
+    <div class="about-grid" style="margin-top: 48px;">
+      <div class="about-text reveal">
+        <p>Меня зовут Елена Каюмова. Уже <b>6 лет</b> я помогаю женщинам собирать элегантные образы из того, что действительно носится, — без случайных покупок и вещей «в никуда».</p>
+        <p>Параллельно я работаю в ИТ-консалтинге, поэтому знаю офисную жизнь изнутри: <b>строгий дресс-код, smart casual</b> — и как в обоих оставаться собой, а не в «форме».</p>
+        <p>Учу видеть детали и тонкости, которые делают образ актуальным: крой, посадку, фактуру. Развиваю насмотренность и вкус — чтобы вы сами уверенно решали, что вам идёт.</p>
+      </div>
+      <div class="about-facts reveal">
+        <div class="fact"><b>6 лет</b><span>практики с реальными гардеробами — от офиса до театра</span></div>
+        <div class="fact"><b>2 мира</b><span>строгий дресс-код и smart casual: знаю оба изнутри</span></div>
+        <div class="fact"><b>1 цель</b><span>ваш гардероб работает на вас, а не лежит в шкафу</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="services">
+    <div class="wrap">
+      <div class="services-head">
+        <div>
+          <p class="section-label reveal">Чем помогаю</p>
+          <h2 class="reveal">Четыре шага<br>к гардеробу-<em>другу</em></h2>
+        </div>
+        <p class="reveal">Каждый формат — практический: вы уходите с инструментами, которые можно применить уже завтра.</p>
+      </div>
+      <div class="service-list">
+        <div class="service reveal">
+          <span class="service-num">01</span>
+          <h3>Разбор гардероба</h3>
+          <p>Пересматриваем вещи по чёткой системе: определяем стилевой вектор, прощаемся с изношенным и неактуальным, находим скрытые сокровища.</p>
+        </div>
+        <div class="service reveal">
+          <span class="service-num">02</span>
+          <h3>Стилизация того, что есть</h3>
+          <p>«Купила — не знаю, с чем носить» больше не про вас. Показываю, сколько вариаций скрыто в одной вещи, и собираю готовые комплекты-шпаргалки.</p>
+        </div>
+        <div class="service reveal">
+          <span class="service-num">03</span>
+          <h3>Осознанный шопинг</h3>
+          <p>Список покупок вместо импульсивных трат. Учу выбирать крой, посадку и фактуру так, чтобы вещи оставались современными надолго.</p>
+        </div>
+        <div class="service reveal">
+          <span class="service-num">04</span>
+          <h3>Вебинары и разборы</h3>
+          <p>Живые эфиры о трендах на заре возникновения и практике стиля — с кейсами клиентов и приёмами, которые работают в реальной жизни.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-section wrap">
+    <span class="quote-mark reveal">«</span>
+    <blockquote class="reveal">Мне снова нечего надеть? В вашем гардеробе <em>уже всё есть</em>.</blockquote>
+    <p class="quote-author reveal">— Елена Каюмова</p>
+  </section>
+
+  <section id="channel" class="wrap" style="padding-top: 0;">
+    <div class="channel-band reveal">
+      <div>
+        <p class="section-label">Telegram-канал</p>
+        <h3>Тренды — до того, как они станут виральными</h3>
+        <p>Разборы вещей и приёмов, тонкости выбора, честные «носить / не носить». Всё, что делает образ актуальным, — в постах канала.</p>
+      </div>
+      <a class="btn btn-dark" href="https://t.me/elena_kayumova" target="_blank" rel="noopener">Подписаться</a>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap contact-inner">
+      <p class="section-label reveal">Контакты</p>
+      <h2 class="reveal">Начнём <em>с разговора</em></h2>
+      <p class="lead reveal">Расскажите о своём гардеробе и запросе — я подскажу, с какого формата лучше начать именно вам.</p>
+      <div class="btn-row reveal">
+        <a class="btn btn-light" href="https://t.me/Kayumova_Elena" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M21.9 4.4c.3-1.2-.9-2.2-2-1.7L2.7 9.9c-1.2.5-1.1 2.2.1 2.6l4.7 1.5 1.8 5.6c.4 1.1 1.8 1.4 2.6.5l2.6-2.7 4.8 3.5c1 .7 2.3.2 2.6-1l4-15.5zm-3.2 2.3L9.6 14.3l-.3 3-1.4-4.4L18.7 6.7z"/></svg>
+          Написать в Telegram
+        </a>
+        <a class="btn btn-outline" href="https://t.me/elena_kayumova" target="_blank" rel="noopener">Читать канал</a>
+      </div>
+      <p class="contact-handle reveal">@Kayumova_Elena</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© 2026 Елена Каюмова · персональный стилист</span>
+    <span><a href="https://t.me/elena_kayumova" target="_blank" rel="noopener">Telegram-канал</a></span>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 10), { passive: true });
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
